@@ -432,13 +432,13 @@
   <div style="max-width:680px;margin:0 auto;padding:0 24px;">
     <div class="lang-badge">Survey · 問卷調查</div>
     <h1>
-      你如何記錄自己的成長？
+      你如何記錄自己的成長?
       <em>How do you track your personal growth?</em>
     </h1>
     <p>
-      這份問卷只有 6 題，約需 3 分鐘。<br>
+      這份問卷只有 6 題,約需 3 分鐘。<br>
       <em>This survey has 6 questions and takes about 3 minutes.</em><br><br>
-      沒有對錯，只需分享你真實的習慣與感受。<br>
+      沒有對錯,只需分享你真實的習慣與感受。<br>
       <em>There are no right or wrong answers — just share your honest experience.</em>
     </p>
   </div>
@@ -452,28 +452,28 @@
     <!-- Q1 -->
     <div class="question-block">
       <div class="q-number">Question 01 · 第一題</div>
-      <div class="q-text">你現在有在用什麼方式追蹤自己的學習或成長嗎？</div>
+      <div class="q-text">你現在有在用什麼方式追蹤自己的學習或成長嗎?</div>
       <div class="q-sub">Do you currently use any method to track your learning or personal growth?<br>可以選多個 · Select all that apply</div>
       <div class="options" id="q1">
-        <label class="option" onclick="toggleCheck(this,'q1')">
+        <label class="option" data-value="手帳或紙本日記">
           <input type="checkbox"><div class="custom-check"></div>
           <div class="option-text">手帳或紙本日記 <em>Physical journal / diary</em></div>
         </label>
-        <label class="option" onclick="toggleCheck(this,'q1')">
+        <label class="option" data-value="數位筆記">
           <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">數位筆記（Notion、Obsidian 等）<em>Digital notes (Notion, Obsidian, etc.)</em></div>
+          <div class="option-text">數位筆記(Notion、Obsidian 等)<em>Digital notes (Notion, Obsidian, etc.)</em></div>
         </label>
-        <label class="option" onclick="toggleCheck(this,'q1')">
+        <label class="option" data-value="習慣追蹤 App">
           <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">習慣追蹤 App（Habitica、Streaks 等）<em>Habit tracking app</em></div>
+          <div class="option-text">習慣追蹤 App(Habitica、Streaks 等)<em>Habit tracking app</em></div>
         </label>
-        <label class="option" onclick="toggleCheck(this,'q1')">
+        <label class="option" data-value="AI 工具">
           <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">AI 工具（ChatGPT 等）<em>AI tools (ChatGPT, etc.)</em></div>
+          <div class="option-text">AI 工具(ChatGPT 等)<em>AI tools (ChatGPT, etc.)</em></div>
         </label>
-        <label class="option" onclick="toggleCheck(this,'q1')">
+        <label class="option" data-value="沒有,什麼都沒有用">
           <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">沒有，什麼都沒有用 <em>Nothing at all</em></div>
+          <div class="option-text">沒有,什麼都沒有用 <em>Nothing at all</em></div>
         </label>
       </div>
     </div>
@@ -481,26 +481,26 @@
     <!-- Q2 -->
     <div class="question-block">
       <div class="q-number">Question 02 · 第二題</div>
-      <div class="q-text">如果你曾嘗試過某種方法，最後為什麼沒有持續？</div>
+      <div class="q-text">如果你曾嘗試過某種方法,最後為什麼沒有持續?</div>
       <div class="q-sub">If you've tried any method before, why did you stop?<br>選一個最主要的原因 · Choose the main reason</div>
       <div class="options" id="q2">
-        <label class="option" onclick="selectRadio(this,'q2')">
+        <label class="option" data-value="太花時間,難以維持習慣">
           <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">太花時間，難以維持習慣 <em>Too time-consuming to maintain</em></div>
+          <div class="option-text">太花時間,難以維持習慣 <em>Too time-consuming to maintain</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q2')">
+        <label class="option" data-value="工具太分散,資訊無法整合">
           <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">工具太分散，資訊無法整合 <em>Tools were scattered, couldn't integrate everything</em></div>
+          <div class="option-text">工具太分散,資訊無法整合 <em>Tools were scattered, couldn't integrate everything</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q2')">
+        <label class="option" data-value="寫了但看不出有什麼用">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">寫了但看不出有什麼用 <em>Wrote but didn't see any real benefit</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q2')">
+        <label class="option" data-value="不知道該寫什麼,沒有方向感">
           <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">不知道該寫什麼，沒有方向感 <em>Didn't know what to write, felt directionless</em></div>
+          <div class="option-text">不知道該寫什麼,沒有方向感 <em>Didn't know what to write, felt directionless</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q2')">
+        <label class="option" data-value="我有在持續使用">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">我有在持續使用 <em>I'm still using it consistently</em></div>
         </label>
@@ -510,14 +510,14 @@
     <!-- Q3 -->
     <div class="question-block">
       <div class="q-number">Question 03 · 第三題</div>
-      <div class="q-text">你有多難看清楚自己在事業、個人成長或人際關係上的進步？</div>
+      <div class="q-text">你有多難看清楚自己在事業、個人成長或人際關係上的進步?</div>
       <div class="q-sub">How hard is it for you to see your own progress in career, personal growth, or relationships?</div>
       <div class="scale-wrap" id="q3">
-        <button class="scale-btn" onclick="selectScale(this,'q3',1)">1</button>
-        <button class="scale-btn" onclick="selectScale(this,'q3',2)">2</button>
-        <button class="scale-btn" onclick="selectScale(this,'q3',3)">3</button>
-        <button class="scale-btn" onclick="selectScale(this,'q3',4)">4</button>
-        <button class="scale-btn" onclick="selectScale(this,'q3',5)">5</button>
+        <button class="scale-btn" data-value="1">1</button>
+        <button class="scale-btn" data-value="2">2</button>
+        <button class="scale-btn" data-value="3">3</button>
+        <button class="scale-btn" data-value="4">4</button>
+        <button class="scale-btn" data-value="5">5</button>
       </div>
       <div class="scale-labels">
         <span>完全看得清楚 · Very clear</span>
@@ -528,26 +528,26 @@
     <!-- Q4 -->
     <div class="question-block">
       <div class="q-number">Question 04 · 第四題</div>
-      <div class="q-text">如果有一個工具能幫你整合所有成長記錄，你最希望它幫你做什麼？</div>
+      <div class="q-text">如果有一個工具能幫你整合所有成長記錄,你最希望它幫你做什麼?</div>
       <div class="q-sub">If a tool could integrate all your growth records, what would you most want it to do?<br>選最重要的一個 · Choose the most important one</div>
       <div class="options" id="q4">
-        <label class="option" onclick="selectRadio(this,'q4')">
+        <label class="option" data-value="自動幫我做每週、每年的成長總結">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">自動幫我做每週、每年的成長總結 <em>Auto-generate weekly & annual growth summaries</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q4')">
+        <label class="option" data-value="視覺化呈現我在哪些面向成長了">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">視覺化呈現我在哪些面向成長了 <em>Visually show which areas I've grown in</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q4')">
+        <label class="option" data-value="給我今天就能執行的具體小步驟">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">給我今天就能執行的具體小步驟 <em>Give me small, actionable steps I can do today</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q4')">
+        <label class="option" data-value="像朋友一樣和我對話、幫我釐清思路">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">像朋友一樣和我對話、幫我釐清思路 <em>Talk with me like a friend to help clarify my thinking</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q4')">
+        <label class="option" data-value="在我需要休息時提醒我">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">在我需要休息時提醒我 <em>Remind me when I need to rest</em></div>
         </label>
@@ -557,22 +557,22 @@
     <!-- Q5 -->
     <div class="question-block">
       <div class="q-number">Question 05 · 第五題</div>
-      <div class="q-text">如果用數位工具記錄成長，「保留手寫的質感」對你來說重要嗎？</div>
+      <div class="q-text">如果用數位工具記錄成長,「保留手寫的質感」對你來說重要嗎?</div>
       <div class="q-sub">If using a digital tool for growth tracking, how important is it to preserve a handwritten feel?<br>選一個 · Choose one</div>
       <div class="options" id="q5">
-        <label class="option" onclick="selectRadio(this,'q5')">
+        <label class="option" data-value="非常重要,手寫感讓我更願意記錄">
           <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">非常重要，手寫感讓我更願意記錄 <em>Very important — it makes me more likely to journal</em></div>
+          <div class="option-text">非常重要,手寫感讓我更願意記錄 <em>Very important — it makes me more likely to journal</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q5')">
+        <label class="option" data-value="有點重要,但不是決定性因素">
           <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">有點重要，但不是決定性因素 <em>Somewhat important, but not a dealbreaker</em></div>
+          <div class="option-text">有點重要,但不是決定性因素 <em>Somewhat important, but not a dealbreaker</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q5')">
+        <label class="option" data-value="不重要,功能好才是關鍵">
           <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">不重要，功能好才是關鍵 <em>Not important — features matter more</em></div>
+          <div class="option-text">不重要,功能好才是關鍵 <em>Not important — features matter more</em></div>
         </label>
-        <label class="option" onclick="selectRadio(this,'q5')">
+        <label class="option" data-value="我就是因為沒有手寫感才不用數位工具">
           <input type="radio"><div class="custom-radio"></div>
           <div class="option-text">我就是因為沒有手寫感才不用數位工具 <em>The lack of handwritten feel is exactly why I avoid digital tools</em></div>
         </label>
@@ -582,9 +582,9 @@
     <!-- Q6 -->
     <div class="question-block">
       <div class="q-number">Question 06 · 第六題</div>
-      <div class="q-text">用你自己的話說——在記錄和追蹤個人成長這件事上，你最大的挫折或困擾是什麼？</div>
-      <div class="q-sub">In your own words — what's your biggest frustration with tracking your personal growth?<br>（這題最重要，請盡量說 · This is the most important question, please share freely）</div>
-      <textarea id="q6" placeholder="隨意寫，不用完整的句子也沒關係⋯⋯&#10;Feel free to write freely, even just a few words..." oninput="updateProgress()"></textarea>
+      <div class="q-text">用你自己的話說——在記錄和追蹤個人成長這件事上,你最大的挫折或困擾是什麼?</div>
+      <div class="q-sub">In your own words — what's your biggest frustration with tracking your personal growth?<br>(這題最重要,請盡量說 · This is the most important question, please share freely)</div>
+      <textarea id="q6" placeholder="隨意寫,不用完整的句子也沒關係⋯⋯&#10;Feel free to write freely, even just a few words..." oninput="updateProgress()"></textarea>
     </div>
 
     <div class="deco-line"><span>◇</span></div>
@@ -594,7 +594,7 @@
         提交問卷 · Submit Survey
       </button>
       <p class="submit-note">
-        你的回答完全匿名，不會收集任何個人資料。<br>
+        你的回答完全匿名,不會收集任何個人資料。<br>
         <em>Your answers are completely anonymous. No personal data is collected.</em>
       </p>
     </div>
@@ -606,7 +606,7 @@
     <h2>謝謝你的分享 · Thank you</h2>
     <p>
       你的回答對我們非常有價值。<br>
-      如果這個產品做出來，希望它真的能幫到你。<br><br>
+      如果這個產品做出來,希望它真的能幫到你。<br><br>
       <em>Your responses are incredibly valuable.<br>
       We hope this product, when built, will genuinely help you.</em>
     </p>
@@ -616,30 +616,47 @@
 <script>
   const answers = { q1: [], q2: null, q3: null, q4: null, q5: null, q6: '' };
 
-  function toggleCheck(el, group) {
-    el.classList.toggle('selected');
-    const val = el.querySelector('.option-text').textContent.trim();
-    if (el.classList.contains('selected')) {
-      answers[group].push(val);
-    } else {
-      answers[group] = answers[group].filter(v => v !== val);
-    }
-    updateProgress();
-  }
+  // 為所有選項添加事件監聽器
+  document.addEventListener('DOMContentLoaded', function() {
+    // Checkbox 選項 (Q1)
+    document.querySelectorAll('#q1 .option').forEach(option => {
+      option.addEventListener('click', function() {
+        this.classList.toggle('selected');
+        const value = this.getAttribute('data-value');
+        
+        if (this.classList.contains('selected')) {
+          if (!answers.q1.includes(value)) {
+            answers.q1.push(value);
+          }
+        } else {
+          answers.q1 = answers.q1.filter(v => v !== value);
+        }
+        updateProgress();
+      });
+    });
 
-  function selectRadio(el, group) {
-    document.querySelectorAll(`#${group} .option`).forEach(o => o.classList.remove('selected'));
-    el.classList.add('selected');
-    answers[group] = el.querySelector('.option-text').textContent.trim();
-    updateProgress();
-  }
+    // Radio 選項 (Q2, Q4, Q5)
+    ['q2', 'q4', 'q5'].forEach(qId => {
+      document.querySelectorAll(`#${qId} .option`).forEach(option => {
+        option.addEventListener('click', function() {
+          document.querySelectorAll(`#${qId} .option`).forEach(o => o.classList.remove('selected'));
+          this.classList.add('selected');
+          answers[qId] = this.getAttribute('data-value');
+          updateProgress();
+        });
+      });
+    });
 
-  function selectScale(el, group, val) {
-    document.querySelectorAll(`#${group} .scale-btn`).forEach(b => b.classList.remove('selected'));
-    el.classList.add('selected');
-    answers[group] = val;
-    updateProgress();
-  }
+    // Scale 按鈕 (Q3)
+    document.querySelectorAll('#q3 .scale-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('#q3 .scale-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+        answers.q3 = parseInt(this.getAttribute('data-value'));
+        updateProgress();
+      });
+    });
+  });
 
   function updateProgress() {
     answers.q6 = document.getElementById('q6').value;
@@ -661,14 +678,20 @@
       setTimeout(() => document.getElementById('q6').style.borderColor = '', 2000);
       return;
     }
+    
     document.getElementById('progressFill').style.width = '100%';
     document.getElementById('formContent').classList.add('hidden');
+    
     setTimeout(() => {
       document.getElementById('formContent').style.display = 'none';
       document.getElementById('thankyou').classList.add('show');
     }, 300);
+    
     // Log answers to console (replace with your backend/Google Forms integration)
     console.log('Survey answers:', answers);
+    
+    // 可以在這裡加上送到 Google Sheets 或其他後端的程式碼
+    // 例如: sendToGoogleSheets(answers);
   }
 </script>
 </body>
