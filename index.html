@@ -3,696 +3,1701 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>個人成長問卷 / Personal Growth Survey</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<title>InnerNav — 看見你的成長 · See Your Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a1612;
-    --paper: #f5f0e8;
-    --paper-dark: #ede8dc;
-    --accent: #8b4513;
-    --accent-light: #c4773a;
-    --muted: #8a7f72;
-    --line: #d4c9b8;
-    --success: #4a7c59;
+    /* Logo-inspired colors */
+    --space-black: #0a0e1a;
+    --deep-navy: #0f1525;
+    --cosmic-blue: #1a1f3a;
+    
+    /* Neon glows from logo */
+    --cyan-glow: #00e5ff;
+    --cyan-bright: #4dffff;
+    --purple-glow: #b388ff;
+    --purple-bright: #d4b3ff;
+    --white-star: #ffffff;
+    
+    /* UI colors */
+    --text-primary: #e8f4f8;
+    --text-muted: rgba(232, 244, 248, 0.6);
+    --text-dim: rgba(232, 244, 248, 0.35);
+    --card-bg: rgba(26, 31, 58, 0.6);
+    --border-glow: rgba(0, 229, 255, 0.2);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--cyan-glow), var(--purple-glow));
+    --gradient-accent: linear-gradient(135deg, var(--purple-glow), var(--purple-bright));
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
+  
+  html { 
+    scroll-behavior: smooth; 
+  }
 
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Noto Sans TC', sans-serif;
-    font-weight: 300;
-    min-height: 100vh;
-    padding: 0 0 80px;
+    background: var(--space-black);
+    color: var(--text-primary);
+    font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    line-height: 1.6;
+    position: relative;
   }
 
-  /* Header */
-  .header {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 60px 40px 50px;
+  /* ── ANIMATED STARFIELD BACKGROUND ── */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 60% 70%, white, transparent),
+      radial-gradient(1px 1px at 50% 50%, white, transparent),
+      radial-gradient(1px 1px at 80% 10%, white, transparent),
+      radial-gradient(2px 2px at 90% 60%, white, transparent),
+      radial-gradient(1px 1px at 33% 80%, white, transparent),
+      radial-gradient(1px 1px at 15% 90%, white, transparent);
+    background-size: 200% 200%;
+    animation: stars 180s linear infinite;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes stars {
+    from { background-position: 0 0; }
+    to { background-position: -200% -200%; }
+  }
+
+  /* Nebula glow overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0, 229, 255, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 0% 100%, rgba(179, 136, 255, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 40% at 100% 80%, rgba(179, 136, 255, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LANGUAGE TOGGLE ── */
+  .lang-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 200;
+    display: flex;
+    background: rgba(26, 31, 58, 0.8);
+    border: 1px solid var(--border-glow);
+    border-radius: 100px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+  }
+
+  .lang-btn {
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+  }
+
+  .lang-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+  }
+
+  .lang-btn:hover:not(.active) {
+    color: var(--cyan-bright);
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 14, 26, 0.85);
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  nav.scrolled {
+    border-color: var(--border-glow);
+    box-shadow: 0 4px 30px rgba(0, 229, 255, 0.1);
+  }
+
+  .logo-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .logo-img {
+    width: 56px;
+    height: 56px;
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5));
+    animation: logoGlow 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+  }
+
+  .logo-img:hover {
+    filter: drop-shadow(0 0 25px rgba(0, 229, 255, 0.8));
+    transform: scale(1.05);
+  }
+
+  @keyframes logoGlow {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.5)); }
+    50% { filter: drop-shadow(0 0 25px rgba(0, 229, 255, 0.8)); }
+  }
+
+  .nav-cta {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: white;
+    background: var(--gradient-primary);
+    padding: 12px 28px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+    text-transform: uppercase;
     position: relative;
     overflow: hidden;
   }
 
-  .header::before {
+  .nav-cta::before {
     content: '';
     position: absolute;
-    top: -60px; right: -60px;
-    width: 300px; height: 300px;
-    border: 1px solid rgba(245,240,232,0.1);
-    border-radius: 50%;
-  }
-
-  .header::after {
-    content: '';
-    position: absolute;
-    bottom: -80px; left: 20%;
-    width: 200px; height: 200px;
-    border: 1px solid rgba(245,240,232,0.07);
-    border-radius: 50%;
-  }
-
-  .lang-badge {
-    display: inline-block;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent-light);
-    margin-bottom: 20px;
-  }
-
-  .header h1 {
-    font-family: 'Noto Serif TC', serif;
-    font-weight: 300;
-    font-size: clamp(24px, 5vw, 38px);
-    line-height: 1.4;
-    margin-bottom: 8px;
-  }
-
-  .header h1 em {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: clamp(20px, 4vw, 30px);
-    color: rgba(245,240,232,0.6);
-    display: block;
-    margin-top: 4px;
-  }
-
-  .header p {
-    margin-top: 20px;
-    font-size: 13px;
-    color: rgba(245,240,232,0.55);
-    line-height: 1.8;
-    max-width: 500px;
-  }
-
-  .header p em {
-    color: rgba(245,240,232,0.35);
-    font-style: italic;
-  }
-
-  /* Progress */
-  .progress-bar {
-    height: 3px;
-    background: var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    width: 0%;
-    transition: width 0.4s ease;
-  }
-
-  /* Main */
-  .main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* Question blocks */
-  .question-block {
-    padding: 44px 0 36px;
-    border-bottom: 1px solid var(--line);
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2));
     opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.5s forwards;
+    transition: opacity 0.3s;
   }
 
-  .question-block:nth-child(1) { animation-delay: 0.1s; }
-  .question-block:nth-child(2) { animation-delay: 0.2s; }
-  .question-block:nth-child(3) { animation-delay: 0.3s; }
-  .question-block:nth-child(4) { animation-delay: 0.4s; }
-  .question-block:nth-child(5) { animation-delay: 0.5s; }
-  .question-block:nth-child(6) { animation-delay: 0.6s; }
-  .question-block:nth-child(7) { animation-delay: 0.7s; }
-
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
+  .nav-cta:hover {
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
+    transform: translateY(-2px);
   }
 
-  .q-number {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--accent);
-    margin-bottom: 12px;
-    text-transform: uppercase;
+  .nav-cta:hover::before {
+    opacity: 1;
   }
 
-  .q-text {
-    font-family: 'Noto Serif TC', serif;
-    font-weight: 400;
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--ink);
-    margin-bottom: 6px;
-  }
-
-  .q-sub {
-    font-size: 13px;
-    color: var(--muted);
-    font-style: italic;
-    margin-bottom: 24px;
-    line-height: 1.6;
-  }
-
-  /* Radio options */
-  .options {
+  /* ── HERO SECTION ── */
+  .hero {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 140px 32px 100px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Compass decoration */
+  .compass-deco {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    opacity: 0.08;
+    pointer-events: none;
+    animation: compassRotate 120s linear infinite;
+  }
+
+  @keyframes compassRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
     gap: 10px;
+    padding: 10px 24px;
+    background: rgba(26, 31, 58, 0.7);
+    border: 1px solid var(--border-glow);
+    border-radius: 100px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan-bright);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.2);
   }
 
-  .option {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 14px 18px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: white;
+  .hero-badge::before {
+    content: '✦';
+    font-size: 14px;
+    color: var(--cyan-glow);
+    animation: twinkle 2s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(52px, 11vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+    font-weight: 900;
+  }
+
+  .hero-title .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(0, 229, 255, 0.5);
+    display: inline-block;
+    animation: textGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes textGlow {
+    0%, 100% { 
+      filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.3));
+    }
+    50% { 
+      filter: drop-shadow(0 0 40px rgba(0, 229, 255, 0.6));
+    }
+  }
+
+  .hero-title .zh { 
+    display: block; 
+    color: var(--text-primary); 
+    margin-bottom: 12px;
+  }
+
+  .hero-title .en {
+    display: block;
+    font-size: clamp(40px, 9vw, 96px);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .hero-subtitle {
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0 auto 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  /* ── CTA CONTAINER ── */
+  .cta-card {
+    width: 100%;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .cta-inner {
+    background: rgba(26, 31, 58, 0.7);
+    border: 2px solid var(--border-glow);
+    border-radius: 24px;
+    padding: 40px 36px;
+    backdrop-filter: blur(20px);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 0 60px rgba(0, 229, 255, 0.2),
+      inset 0 0 60px rgba(0, 229, 255, 0.05);
     position: relative;
+    overflow: hidden;
   }
 
-  .option:hover {
-    border-color: var(--accent-light);
-    background: #faf7f2;
-  }
-
-  .option.selected {
-    border-color: var(--accent);
-    background: #faf5ee;
-  }
-
-  .option input[type="radio"],
-  .option input[type="checkbox"] {
-    display: none;
-  }
-
-  .custom-radio {
-    width: 18px;
-    height: 18px;
-    border: 1.5px solid var(--line);
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 1px;
-    transition: all 0.2s;
-    position: relative;
-  }
-
-  .option.selected .custom-radio {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  .option.selected .custom-radio::after {
+  .cta-inner::before {
     content: '';
     position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 6px; height: 6px;
-    background: white;
-    border-radius: 50%;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      var(--cyan-glow) 30deg,
+      transparent 60deg,
+      transparent 300deg,
+      var(--purple-glow) 330deg,
+      transparent 360deg
+    );
+    opacity: 0.1;
+    animation: borderRotate 8s linear infinite;
   }
 
-  .custom-check {
-    width: 18px;
-    height: 18px;
-    border: 1.5px solid var(--line);
-    border-radius: 2px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    transition: all 0.2s;
+  @keyframes borderRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .cta-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-label .highlight {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .email-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .email-input-group {
     position: relative;
   }
 
-  .option.selected .custom-check {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-
-  .option.selected .custom-check::after {
-    content: '✓';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    font-size: 11px;
-  }
-
-  .option-text {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-
-  .option-text em {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-    font-style: italic;
-    margin-top: 2px;
-  }
-
-  /* Textarea */
-  textarea {
+  .email-input {
     width: 100%;
-    min-height: 100px;
-    padding: 16px 18px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    background: white;
-    font-family: 'Noto Sans TC', sans-serif;
-    font-size: 14px;
-    color: var(--ink);
-    resize: vertical;
-    outline: none;
-    transition: border-color 0.2s;
-    line-height: 1.7;
-  }
-
-  textarea:focus {
-    border-color: var(--accent);
-  }
-
-  textarea::placeholder {
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  /* Scale */
-  .scale-wrap {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .scale-btn {
-    flex: 1;
-    height: 44px;
-    border: 1px solid var(--line);
-    background: white;
-    cursor: pointer;
-    font-family: 'Cormorant Garamond', serif;
+    background: rgba(10, 14, 26, 0.8);
+    border: 2px solid rgba(0, 229, 255, 0.3);
+    padding: 18px 24px;
+    font-family: 'Space Grotesk', 'Noto Sans TC', sans-serif;
     font-size: 16px;
-    color: var(--muted);
-    border-radius: 2px;
-    transition: all 0.2s;
+    color: var(--text-primary);
+    outline: none;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
   }
 
-  .scale-btn:hover {
-    border-color: var(--accent-light);
-    color: var(--accent);
+  .email-input:focus {
+    border-color: var(--cyan-glow);
+    box-shadow: 
+      0 0 0 4px rgba(0, 229, 255, 0.1),
+      0 0 30px rgba(0, 229, 255, 0.3);
+    background: rgba(10, 14, 26, 0.95);
   }
 
-  .scale-btn.selected {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-
-  .scale-labels {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 8px;
-    font-size: 11px;
-    color: var(--muted);
-    font-style: italic;
-  }
-
-  /* Submit */
-  .submit-section {
-    padding: 48px 0 20px;
-    opacity: 0;
-    animation: fadeUp 0.5s 0.7s forwards;
+  .email-input::placeholder {
+    color: var(--text-dim);
   }
 
   .submit-btn {
     width: 100%;
-    padding: 18px;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    border-radius: 2px;
-    font-family: 'Noto Serif TC', serif;
-    font-size: 15px;
-    font-weight: 400;
-    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
     letter-spacing: 1px;
-    transition: all 0.2s;
+    text-transform: uppercase;
+    background: var(--gradient-primary);
+    border: none;
+    padding: 20px 32px;
+    color: white;
+    cursor: pointer;
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
+    box-shadow: 
+      0 8px 24px rgba(0, 229, 255, 0.3),
+      0 0 60px rgba(0, 229, 255, 0.2);
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.3));
+    opacity: 0;
+    transition: opacity 0.3s;
   }
 
   .submit-btn:hover {
-    background: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 
+      0 12px 40px rgba(0, 229, 255, 0.5),
+      0 0 80px rgba(0, 229, 255, 0.4);
+  }
+
+  .submit-btn:hover::before {
+    opacity: 1;
   }
 
   .submit-btn:active {
-    transform: scale(0.99);
+    transform: translateY(-1px);
   }
 
-  .submit-note {
-    text-align: center;
+  .trust-indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 24px;
     font-size: 12px;
-    color: var(--muted);
-    margin-top: 16px;
+    color: var(--text-dim);
+    position: relative;
+    z-index: 1;
+  }
+
+  .success-message {
+    display: none;
+    padding: 28px;
+    border: 2px solid var(--cyan-glow);
+    border-radius: 20px;
+    background: rgba(0, 229, 255, 0.1);
+    font-size: 16px;
+    color: var(--cyan-bright);
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.3);
+  }
+
+  .success-message.show {
+    display: block;
+    animation: successPulse 0.6s ease;
+  }
+
+  @keyframes successPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+
+  .survey-link {
+    margin-top: 36px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .survey-link a {
+    color: var(--cyan-glow);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.4);
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .survey-link a:hover {
+    color: var(--cyan-bright);
+    border-color: var(--cyan-bright);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  }
+
+  /* ── SECTION STRUCTURE ── */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 120px 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-glow);
+    padding: 8px 20px;
+    background: rgba(179, 136, 255, 0.1);
+    border: 1px solid rgba(179, 136, 255, 0.3);
+    border-radius: 100px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(179, 136, 255, 0.2);
+  }
+
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    font-weight: 900;
+  }
+
+  .section-title .highlight {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 720px;
+    margin: 0 auto;
+    line-height: 1.75;
+  }
+
+  /* ── PAIN POINTS GRID ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 28px;
+  }
+
+  .pain-card {
+    background: rgba(26, 31, 58, 0.6);
+    border: 1px solid var(--border-glow);
+    padding: 44px 36px;
+    border-radius: 24px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+
+  .pain-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(0, 229, 255, 0.15), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .pain-card:hover {
+    border-color: var(--cyan-glow);
+    transform: translateY(-6px);
+    box-shadow: 
+      0 16px 48px rgba(0, 0, 0, 0.5),
+      0 0 60px rgba(0, 229, 255, 0.3);
+  }
+
+  .pain-card:hover::before {
+    opacity: 1;
+  }
+
+  .pain-icon {
+    font-size: 44px;
+    margin-bottom: 24px;
+    display: block;
+    filter: grayscale(20%) brightness(1.2);
+  }
+
+  .pain-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  .pain-subtitle {
+    font-size: 13px;
+    color: var(--cyan-glow);
+    margin-bottom: 16px;
     font-style: italic;
+    font-weight: 500;
+  }
+
+  .pain-desc {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  /* ── FEATURES SECTION ── */
+  .features-section {
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(15, 21, 37, 0.6) 10%,
+      rgba(15, 21, 37, 0.6) 90%,
+      transparent
+    );
+    padding: 120px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .features-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .feature-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 140px;
+  }
+
+  .feature-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .feature-row.flip {
+    direction: rtl;
+  }
+
+  .feature-row.flip > * {
+    direction: ltr;
+  }
+
+  .feature-content {
+    padding: 20px 0;
+  }
+
+  .feat-badge {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan-bright);
+    padding: 6px 16px;
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 100px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+  }
+
+  .feat-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    font-weight: 800;
+  }
+
+  .feat-subtitle {
+    font-size: clamp(20px, 2.5vw, 28px);
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+
+  .feat-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  /* ── MOCKUP CONTAINERS ── */
+  .mockup-shell {
+    background: rgba(26, 31, 58, 0.6);
+    border: 2px solid var(--border-glow);
+    border-radius: 28px;
+    padding: 36px;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 
+      0 12px 48px rgba(0, 0, 0, 0.4),
+      0 0 60px rgba(0, 229, 255, 0.15),
+      inset 0 0 60px rgba(0, 229, 255, 0.03);
+  }
+
+  .mockup-shell::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(0, 229, 255, 0.2), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Chat bubbles */
+  .chat-bubble {
+    padding: 15px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 88%;
+    position: relative;
+  }
+
+  .chat-bubble.user {
+    background: rgba(0, 229, 255, 0.15);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    align-self: flex-end;
+    color: var(--text-primary);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
+  }
+
+  .chat-bubble.ai {
+    background: rgba(179, 136, 255, 0.1);
+    border: 1px solid rgba(179, 136, 255, 0.25);
+    color: var(--text-muted);
+  }
+
+  .bubble-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-glow);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  /* Skill bars */
+  .skill-section {
+    margin-bottom: 20px;
+  }
+
+  .skill-category {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cyan-glow);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .skill-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .skill-name {
+    font-size: 13px;
+    color: var(--text-muted);
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  .skill-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 6px;
+    animation: skillGrow 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+  }
+
+  @keyframes skillGrow {
+    from { width: 0 !important; }
+  }
+
+  .skill-percent {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    color: var(--cyan-glow);
+    width: 40px;
+    text-align: right;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  /* Weekly report */
+  .report-header {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-glow);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .report-week {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-glow);
+    font-weight: 600;
+  }
+
+  .report-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    align-items: flex-start;
+  }
+
+  .report-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .report-text {
+    color: var(--text-muted);
+  }
+
+  /* ── STATS SECTION ── */
+  .stats-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 32px 140px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 64px;
+  }
+
+  .stat-card {
+    background: rgba(26, 31, 58, 0.6);
+    border: 1px solid var(--border-glow);
+    padding: 48px 28px;
+    border-radius: 24px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(20px);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan-glow);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 60px rgba(0, 229, 255, 0.3);
+  }
+
+  .stat-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 20px rgba(0, 229, 255, 0.4));
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
     line-height: 1.6;
   }
 
-  /* Thank you state */
-  .thankyou {
-    display: none;
+  /* ── FINAL CTA ── */
+  .final-cta {
     text-align: center;
-    padding: 80px 24px;
-    max-width: 500px;
-    margin: 0 auto;
+    padding: 120px 32px 160px;
+    position: relative;
+    z-index: 1;
   }
 
-  .thankyou.show { display: block; }
-
-  .thankyou-icon {
-    font-size: 40px;
-    margin-bottom: 24px;
-  }
-
-  .thankyou h2 {
-    font-family: 'Noto Serif TC', serif;
-    font-weight: 400;
-    font-size: 24px;
-    margin-bottom: 12px;
-  }
-
-  .thankyou p {
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.8;
-  }
-
-  .form-content { transition: opacity 0.3s; }
-  .form-content.hidden { opacity: 0; pointer-events: none; }
-
-  /* Divider decoration */
-  .deco-line {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 32px 0 0;
-  }
-
-  .deco-line span {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    color: var(--accent-light);
-  }
-
-  .deco-line::before, .deco-line::after {
+  .final-cta::before {
     content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--line);
+    display: block;
+    width: 2px;
+    height: 100px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--cyan-glow),
+      transparent
+    );
+    margin: 0 auto 80px;
+    box-shadow: 0 0 20px var(--cyan-glow);
+  }
+
+  .final-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(44px, 7vw, 88px);
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    font-weight: 900;
+  }
+
+  .final-subtitle {
+    font-size: clamp(22px, 3.5vw, 36px);
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 64px;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border-glow);
+    padding: 36px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-dim);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(20px);
+    background: rgba(10, 14, 26, 0.7);
+  }
+
+  footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  footer a:hover {
+    color: var(--cyan-glow);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav {
+      padding: 16px 24px;
+    }
+
+    .lang-toggle {
+      top: 20px;
+      right: 20px;
+    }
+
+    .logo-img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .hero {
+      padding: 120px 24px 80px;
+    }
+
+    .compass-deco {
+      width: 400px;
+      height: 400px;
+    }
+
+    .cta-inner {
+      padding: 32px 24px;
+    }
+
+    .feature-row,
+    .feature-row.flip {
+      grid-template-columns: 1fr;
+      gap: 56px;
+      direction: ltr;
+    }
+
+    .stat-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    footer {
+      flex-direction: column;
+      gap: 16px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+  }
+
+  /* ── LANGUAGE SWITCHING ── */
+  .lang-zh [data-en] {
+    display: none !important;
+  }
+
+  .lang-en [data-zh] {
+    display: none !important;
   }
 </style>
 </head>
-<body>
+<body class="lang-zh">
 
-<div class="header">
-  <div style="max-width:680px;margin:0 auto;padding:0 24px;">
-    <div class="lang-badge">Survey · 問卷調查</div>
-    <h1>
-      你如何記錄自己的成長?
-      <em>How do you track your personal growth?</em>
-    </h1>
-    <p>
-      這份問卷只有 6 題,約需 3 分鐘。<br>
-      <em>This survey has 6 questions and takes about 3 minutes.</em><br><br>
-      沒有對錯,只需分享你真實的習慣與感受。<br>
-      <em>There are no right or wrong answers — just share your honest experience.</em>
-    </p>
-  </div>
+<!-- Starfield background -->
+<div class="starfield"></div>
+
+<!-- Language Toggle -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('zh')">中文</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
 </div>
 
-<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<!-- Navigation -->
+<nav id="nav">
+  <div class="logo-container" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <img src="InnerNav_Logo.png" alt="InnerNav" class="logo-img">
+  </div>
+  <a href="#final-cta" class="nav-cta">
+    <span data-zh>立即加入</span>
+    <span data-en>Get Access</span>
+  </a>
+</nav>
 
-<div class="main">
-  <div class="form-content" id="formContent">
+<!-- Hero Section -->
+<section class="hero">
+  <!-- Rotating compass decoration -->
+  <svg class="compass-deco" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="300" cy="300" r="280" fill="none" stroke="rgba(0,229,255,0.1)" stroke-width="1"/>
+    <circle cx="300" cy="300" r="240" fill="none" stroke="rgba(179,136,255,0.1)" stroke-width="1"/>
+    <circle cx="300" cy="300" r="200" fill="none" stroke="rgba(179,136,255,0.08)" stroke-width="1"/>
+    <line x1="300" y1="20" x2="300" y2="580" stroke="rgba(0,229,255,0.15)" stroke-width="1"/>
+    <line x1="20" y1="300" x2="580" y2="300" stroke="rgba(0,229,255,0.15)" stroke-width="1"/>
+  </svg>
 
-    <!-- Q1 -->
-    <div class="question-block">
-      <div class="q-number">Question 01 · 第一題</div>
-      <div class="q-text">你現在有在用什麼方式追蹤自己的學習或成長嗎?</div>
-      <div class="q-sub">Do you currently use any method to track your learning or personal growth?<br>可以選多個 · Select all that apply</div>
-      <div class="options" id="q1">
-        <label class="option" data-value="手帳或紙本日記">
-          <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">手帳或紙本日記 <em>Physical journal / diary</em></div>
-        </label>
-        <label class="option" data-value="數位筆記">
-          <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">數位筆記(Notion、Obsidian 等)<em>Digital notes (Notion, Obsidian, etc.)</em></div>
-        </label>
-        <label class="option" data-value="習慣追蹤 App">
-          <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">習慣追蹤 App(Habitica、Streaks 等)<em>Habit tracking app</em></div>
-        </label>
-        <label class="option" data-value="AI 工具">
-          <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">AI 工具(ChatGPT 等)<em>AI tools (ChatGPT, etc.)</em></div>
-        </label>
-        <label class="option" data-value="沒有,什麼都沒有用">
-          <input type="checkbox"><div class="custom-check"></div>
-          <div class="option-text">沒有,什麼都沒有用 <em>Nothing at all</em></div>
-        </label>
+  <div class="hero-badge">
+    <span data-zh>AI × 成長日記 × 技能地圖</span>
+    <span data-en>AI × Growth Journal × Skill Map</span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="zh" data-zh>你有在成長，<br>卻<span class="gradient-text">看不見它</span>。</span>
+    <span class="en" data-en>You're growing.<br><span class="gradient-text">Can you see it?</span></span>
+  </h1>
+
+  <p class="hero-subtitle">
+    <span data-zh>日記寫了、工具用了，卻還是說不清楚自己走了多遠。InnerNav 整合你的記錄、AI 對話與成長軌跡——讓你第一次真正「看見」自己。</span>
+    <span data-en>You journal. You track. But your growth stays invisible. InnerNav brings it all together — your notes, AI conversations, and a skill map that builds itself.</span>
+  </p>
+
+  <div class="cta-card">
+    <div class="cta-inner">
+      <div class="cta-label">
+        <span data-zh>🎁 <span class="highlight">搶先體驗名額</span> · 限時免費</span>
+        <span data-en>🎁 <span class="highlight">Early Access</span> · Early Bird Discount</span>
+      </div>
+
+      <form class="email-form" id="heroForm" onsubmit="return false;">
+        <div class="email-input-group">
+          <input 
+            class="email-input" 
+            type="email" 
+            id="heroEmail"
+            placeholder="your@email.com"
+            required
+          />
+        </div>
+        <button class="submit-btn" onclick="submitEmail('heroEmail', 'heroForm', 'heroSuccess')">
+          <span data-zh>立即加入候補名單</span>
+          <span data-en>Join the Waitlist</span>
+        </button>
+      </form>
+
+      <div class="trust-indicators">
+        <span data-zh>完全免費 · 不寄垃圾信 · 隨時退出</span>
+        <span data-en>100% Free · No Spam · Unsubscribe Anytime</span>
       </div>
     </div>
 
-    <!-- Q2 -->
-    <div class="question-block">
-      <div class="q-number">Question 02 · 第二題</div>
-      <div class="q-text">如果你曾嘗試過某種方法,最後為什麼沒有持續?</div>
-      <div class="q-sub">If you've tried any method before, why did you stop?<br>選一個最主要的原因 · Choose the main reason</div>
-      <div class="options" id="q2">
-        <label class="option" data-value="太花時間,難以維持習慣">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">太花時間,難以維持習慣 <em>Too time-consuming to maintain</em></div>
-        </label>
-        <label class="option" data-value="工具太分散,資訊無法整合">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">工具太分散,資訊無法整合 <em>Tools were scattered, couldn't integrate everything</em></div>
-        </label>
-        <label class="option" data-value="寫了但看不出有什麼用">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">寫了但看不出有什麼用 <em>Wrote but didn't see any real benefit</em></div>
-        </label>
-        <label class="option" data-value="不知道該寫什麼,沒有方向感">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">不知道該寫什麼,沒有方向感 <em>Didn't know what to write, felt directionless</em></div>
-        </label>
-        <label class="option" data-value="我有在持續使用">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">我有在持續使用 <em>I'm still using it consistently</em></div>
-        </label>
-      </div>
+    <div class="success-message" id="heroSuccess">
+      <span data-zh>🎉 太棒了！你已成功加入候補名單。我們會在產品準備好時第一時間通知你！</span>
+      <span data-en>🎉 You're in! We'll notify you as soon as InnerNav is ready.</span>
     </div>
+  </div>
 
-    <!-- Q3 -->
-    <div class="question-block">
-      <div class="q-number">Question 03 · 第三題</div>
-      <div class="q-text">你有多難看清楚自己在事業、個人成長或人際關係上的進步?</div>
-      <div class="q-sub">How hard is it for you to see your own progress in career, personal growth, or relationships?</div>
-      <div class="scale-wrap" id="q3">
-        <button class="scale-btn" data-value="1">1</button>
-        <button class="scale-btn" data-value="2">2</button>
-        <button class="scale-btn" data-value="3">3</button>
-        <button class="scale-btn" data-value="4">4</button>
-        <button class="scale-btn" data-value="5">5</button>
-      </div>
-      <div class="scale-labels">
-        <span>完全看得清楚 · Very clear</span>
-        <span>完全看不清楚 · Very unclear</span>
-      </div>
-    </div>
+  <div class="survey-link">
+    <span data-zh>想幫我們做得更好？<a href="growth-survey.html" target="_blank">填 3 分鐘問卷 →</a></span>
+    <span data-en>Help us build better — <a href="growth-survey.html" target="_blank">Take 3-min survey →</a></span>
+  </div>
+</section>
 
-    <!-- Q4 -->
-    <div class="question-block">
-      <div class="q-number">Question 04 · 第四題</div>
-      <div class="q-text">如果有一個工具能幫你整合所有成長記錄,你最希望它幫你做什麼?</div>
-      <div class="q-sub">If a tool could integrate all your growth records, what would you most want it to do?<br>選最重要的一個 · Choose the most important one</div>
-      <div class="options" id="q4">
-        <label class="option" data-value="自動幫我做每週、每年的成長總結">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">自動幫我做每週、每年的成長總結 <em>Auto-generate weekly & annual growth summaries</em></div>
-        </label>
-        <label class="option" data-value="視覺化呈現我在哪些面向成長了">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">視覺化呈現我在哪些面向成長了 <em>Visually show which areas I've grown in</em></div>
-        </label>
-        <label class="option" data-value="給我今天就能執行的具體小步驟">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">給我今天就能執行的具體小步驟 <em>Give me small, actionable steps I can do today</em></div>
-        </label>
-        <label class="option" data-value="像朋友一樣和我對話、幫我釐清思路">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">像朋友一樣和我對話、幫我釐清思路 <em>Talk with me like a friend to help clarify my thinking</em></div>
-        </label>
-        <label class="option" data-value="在我需要休息時提醒我">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">在我需要休息時提醒我 <em>Remind me when I need to rest</em></div>
-        </label>
-      </div>
-    </div>
+<!-- Pain Points Section -->
+<section class="section">
+  <div class="section-header reveal">
+    <span class="section-badge">
+      <span data-zh>你遇過這些嗎？</span>
+      <span data-en>Sound Familiar?</span>
+    </span>
+    <h2 class="section-title">
+      <span data-zh>工具很多，<span class="highlight">整合是零</span></span>
+      <span data-en>Too many tools. <span class="highlight">Zero clarity.</span></span>
+    </h2>
+    <p class="section-subtitle">
+      <span data-zh>你不是不夠努力——你只是沒有一個能看清全貌的地方。</span>
+      <span data-en>It's not that you're not trying. You just can't see the full picture.</span>
+    </p>
+  </div>
 
-    <!-- Q5 -->
-    <div class="question-block">
-      <div class="q-number">Question 05 · 第五題</div>
-      <div class="q-text">如果用數位工具記錄成長,「保留手寫的質感」對你來說重要嗎?</div>
-      <div class="q-sub">If using a digital tool for growth tracking, how important is it to preserve a handwritten feel?<br>選一個 · Choose one</div>
-      <div class="options" id="q5">
-        <label class="option" data-value="非常重要,手寫感讓我更願意記錄">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">非常重要,手寫感讓我更願意記錄 <em>Very important — it makes me more likely to journal</em></div>
-        </label>
-        <label class="option" data-value="有點重要,但不是決定性因素">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">有點重要,但不是決定性因素 <em>Somewhat important, but not a dealbreaker</em></div>
-        </label>
-        <label class="option" data-value="不重要,功能好才是關鍵">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">不重要,功能好才是關鍵 <em>Not important — features matter more</em></div>
-        </label>
-        <label class="option" data-value="我就是因為沒有手寫感才不用數位工具">
-          <input type="radio"><div class="custom-radio"></div>
-          <div class="option-text">我就是因為沒有手寫感才不用數位工具 <em>The lack of handwritten feel is exactly why I avoid digital tools</em></div>
-        </label>
-      </div>
-    </div>
-
-    <!-- Q6 -->
-    <div class="question-block">
-      <div class="q-number">Question 06 · 第六題</div>
-      <div class="q-text">用你自己的話說——在記錄和追蹤個人成長這件事上,你最大的挫折或困擾是什麼?</div>
-      <div class="q-sub">In your own words — what's your biggest frustration with tracking your personal growth?<br>(這題最重要,請盡量說 · This is the most important question, please share freely)</div>
-      <textarea id="q6" placeholder="隨意寫,不用完整的句子也沒關係⋯⋯&#10;Feel free to write freely, even just a few words..." oninput="updateProgress()"></textarea>
-    </div>
-
-    <div class="deco-line"><span>◇</span></div>
-
-    <div class="submit-section">
-      <button class="submit-btn" onclick="submitForm()">
-        提交問卷 · Submit Survey
-      </button>
-      <p class="submit-note">
-        你的回答完全匿名,不會收集任何個人資料。<br>
-        <em>Your answers are completely anonymous. No personal data is collected.</em>
+  <div class="pain-grid reveal">
+    <div class="pain-card">
+      <span class="pain-icon">🗂️</span>
+      <div class="pain-title" data-zh>工具太碎片化</div>
+      <div class="pain-title" data-en>Scattered Across Tools</div>
+      <div class="pain-subtitle" data-zh>Scattered across tools</div>
+      <div class="pain-subtitle" data-en>工具太碎片化</div>
+      <p class="pain-desc">
+        <span data-zh>Notion 放目標、手帳寫日記、App 追習慣——沒有一個工具知道你的全貌。</span>
+        <span data-en>Goals in Notion. Diary in a notebook. Habits in an app. No single tool sees the whole you.</span>
       </p>
     </div>
 
-  </div>
+    <div class="pain-card">
+      <span class="pain-icon">🌫️</span>
+      <div class="pain-title" data-zh>看不到自己在進步</div>
+      <div class="pain-title" data-en>Progress Stays Invisible</div>
+      <div class="pain-subtitle" data-zh>Progress stays invisible</div>
+      <div class="pain-subtitle" data-en>看不到自己在進步</div>
+      <p class="pain-desc">
+        <span data-zh>寫了幾百篇日記，卻說不清楚自己成長了什麼。努力像是消失在空氣裡。</span>
+        <span data-en>Hundreds of entries. But you still can't describe what's changed. Your effort disappears into the void.</span>
+      </p>
+    </div>
 
-  <div class="thankyou" id="thankyou">
-    <div class="thankyou-icon">✦</div>
-    <h2>謝謝你的分享 · Thank you</h2>
-    <p>
-      你的回答對我們非常有價值。<br>
-      如果這個產品做出來,希望它真的能幫到你。<br><br>
-      <em>Your responses are incredibly valuable.<br>
-      We hope this product, when built, will genuinely help you.</em>
-    </p>
+    <div class="pain-card">
+      <span class="pain-icon">🧭</span>
+      <div class="pain-title" data-zh>反思之後沒有下一步</div>
+      <div class="pain-title" data-en>Reflection Without Action</div>
+      <div class="pain-subtitle" data-zh>Reflection without action</div>
+      <div class="pain-subtitle" data-en>反思之後沒有下一步</div>
+      <p class="pain-desc">
+        <span data-zh>想清楚了，然後呢？沒有人幫你把「想法」轉化成「今天就能做的一步」。</span>
+        <span data-en>You have the insight. Now what? No tool turns "I realised something" into "here's what to do today."</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<div class="features-section">
+  <div class="features-inner">
+
+    <!-- Feature 1: AI Conversation -->
+    <div class="feature-row reveal">
+      <div class="feature-content">
+        <span class="feat-badge">Feature 01</span>
+        <h3 class="feat-title">
+          <span data-zh>自我對話，<br>或與 AI 對話</span>
+          <span data-en>Talk to yourself.<br>Or talk to AI.</span>
+        </h3>
+        <span class="feat-subtitle">
+          <span data-zh>Talk to yourself. Or talk to AI.</span>
+          <span data-en>自我對話，或與 AI 對話</span>
+        </span>
+        <p class="feat-desc">
+          <span data-zh>有時只需要把話說出來。有時需要有人問你一個好問題。InnerNav 知道什麼時候該說話，什麼時候該靜靜陪你。</span>
+          <span data-en>Some days you just need to vent. Other days you need the right question. InnerNav knows when to speak and when to listen.</span>
+        </p>
+      </div>
+      <div class="mockup-shell">
+        <div class="chat-bubble user" data-zh>今天面試搞砸了。一直覺得自己不夠好。</div>
+        <div class="chat-bubble user" data-en>I bombed the interview today. I keep feeling like I'm not good enough.</div>
+        <div class="chat-bubble ai">
+          <div class="bubble-label">InnerNav</div>
+          <span data-zh>你說「不夠好」——是跟誰比？三個月前的你，還是你想像中別人的樣子？</span>
+          <span data-en>"Not good enough" — compared to who? The you from three months ago, or some imagined version of others?</span>
+        </div>
+        <div class="chat-bubble user" data-zh>...好像是跟腦子裡那個完美版本比</div>
+        <div class="chat-bubble user" data-en>...I think I'm comparing myself to some perfect version in my head.</div>
+        <div class="chat-bubble ai">
+          <div class="bubble-label">InnerNav</div>
+          <span data-zh>那個「完美版本」有沒有經歷過你這三個月的事？</span>
+          <span data-en>Has that "perfect version" ever been through what you've been through these past three months?</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 2: Skill Tree -->
+    <div class="feature-row flip reveal">
+      <div class="feature-content">
+        <span class="feat-badge">Feature 02</span>
+        <h3 class="feat-title">
+          <span data-zh>自動生成的<br>成長地圖</span>
+          <span data-en>Your growth map,<br>built automatically.</span>
+        </h3>
+        <span class="feat-subtitle">
+          <span data-zh>Your growth map, built automatically.</span>
+          <span data-en>自動生成的成長地圖</span>
+        </span>
+        <p class="feat-desc">
+          <span data-zh>InnerNav 從你的日記和對話中，自動辨識你在哪些面向成長了——不需要手動填寫任何東西。</span>
+          <span data-en>InnerNav reads your entries and builds a skill map across Career, Personal Growth, and Relationships. No manual input. Just write.</span>
+        </p>
+      </div>
+      <div class="mockup-shell">
+        <!-- Radar Chart -->
+        <div style="margin-bottom: 24px;">
+          <svg viewBox="0 0 300 300" style="width: 100%; max-width: 280px; margin: 0 auto; display: block;">
+            <!-- Background grid (spider web) -->
+            <g opacity="0.3">
+              <!-- Concentric circles -->
+              <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(77,255,255,0.6)" stroke-width="1"/>
+              <circle cx="150" cy="150" r="90" fill="none" stroke="rgba(77,255,255,0.5)" stroke-width="1"/>
+              <circle cx="150" cy="150" r="60" fill="none" stroke="rgba(77,255,255,0.4)" stroke-width="1"/>
+              <circle cx="150" cy="150" r="30" fill="none" stroke="rgba(77,255,255,0.3)" stroke-width="1"/>
+              
+              <!-- Radial lines (8 directions) -->
+              <line x1="150" y1="30" x2="150" y2="270" stroke="rgba(77,255,255,0.4)" stroke-width="1"/>
+              <line x1="30" y1="150" x2="270" y2="150" stroke="rgba(77,255,255,0.4)" stroke-width="1"/>
+              <line x1="65" y1="65" x2="235" y2="235" stroke="rgba(77,255,255,0.35)" stroke-width="0.8"/>
+              <line x1="235" y1="65" x2="65" y2="235" stroke="rgba(77,255,255,0.35)" stroke-width="0.8"/>
+            </g>
+            
+            <!-- Data polygon -->
+            <polygon
+              points="150,50 210,110 220,150 190,210 150,220 110,190 80,150 120,90"
+              fill="url(#radarGradient)"
+              opacity="0.5"
+              stroke="var(--cyan-glow)"
+              stroke-width="2.5"
+            />
+            
+            <!-- Data points -->
+            <circle cx="150" cy="50" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="210" cy="110" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="220" cy="150" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="190" cy="210" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="150" cy="220" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="110" cy="190" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="80" cy="150" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            <circle cx="120" cy="90" r="5" fill="var(--cyan-bright)" opacity="1" filter="drop-shadow(0 0 4px var(--cyan-glow))"/>
+            
+            <!-- Labels -->
+            <text x="150" y="20" text-anchor="middle" fill="var(--cyan-bright)" font-size="10" font-family="Orbitron" font-weight="600">
+              <tspan data-zh>溝通</tspan>
+              <tspan data-en>Communication</tspan>
+            </text>
+            <text x="250" y="120" text-anchor="start" fill="var(--cyan-bright)" font-size="10" font-family="Orbitron" font-weight="600">
+              <tspan data-zh>決策</tspan>
+              <tspan data-en>Decision</tspan>
+            </text>
+            <text x="250" y="160" text-anchor="start" fill="var(--cyan-bright)" font-size="10" font-family="Orbitron" font-weight="600">
+              <tspan data-zh>情緒</tspan>
+              <tspan data-en>Emotion</tspan>
+            </text>
+            <text x="150" y="290" text-anchor="middle" fill="var(--cyan-bright)" font-size="10" font-family="Orbitron" font-weight="600">
+              <tspan data-zh>覺察</tspan>
+              <tspan data-en>Awareness</tspan>
+            </text>
+            <text x="50" y="200" text-anchor="end" fill="var(--cyan-bright)" font-size="10" font-family="Orbitron" font-weight="600">
+              <tspan data-zh>連結</tspan>
+              <tspan data-en>Connection</tspan>
+            </text>
+            <text x="50" y="140" text-anchor="end" fill="var(--cyan-bright)" font-size="10" font-family="Orbitron" font-weight="600">
+              <tspan data-zh>同理</tspan>
+              <tspan data-en>Empathy</tspan>
+            </text>
+            
+            <!-- Gradient definition -->
+            <defs>
+              <linearGradient id="radarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--cyan-glow);stop-opacity:0.7" />
+                <stop offset="100%" style="stop-color:var(--purple-glow);stop-opacity:0.5" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="skill-section">
+          <div class="skill-category">
+            <span data-zh>事業 · Career</span>
+            <span data-en>Career</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-zh>溝通表達</span>
+            <span class="skill-name" data-en>Communication</span>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width:78%"></div>
+            </div>
+            <span class="skill-percent">78%</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-zh>決策能力</span>
+            <span class="skill-name" data-en>Decision</span>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width:52%"></div>
+            </div>
+            <span class="skill-percent">52%</span>
+          </div>
+        </div>
+
+        <div class="skill-section">
+          <div class="skill-category">
+            <span data-zh>個人成長 · Personal</span>
+            <span data-en>Personal Growth</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-zh>情緒管理</span>
+            <span class="skill-name" data-en>Emotion</span>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width:65%"></div>
+            </div>
+            <span class="skill-percent">65%</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-zh>自我覺察</span>
+            <span class="skill-name" data-en>Awareness</span>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width:84%"></div>
+            </div>
+            <span class="skill-percent">84%</span>
+          </div>
+        </div>
+
+        <div class="skill-section">
+          <div class="skill-category">
+            <span data-zh>人際關係 · Relationships</span>
+            <span data-en>Relationships</span>
+          </div>
+          <div class="skill-item">
+            <span class="skill-name" data-zh>主動連結</span>
+            <span class="skill-name" data-en>Connection</span>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" style="width:43%"></div>
+            </div>
+            <span class="skill-percent">43%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature 3: Weekly Report -->
+    <div class="feature-row reveal">
+      <div class="feature-content">
+        <span class="feat-badge">Feature 03</span>
+        <h3 class="feat-title">
+          <span data-zh>每週，收到一封<br>給自己的信</span>
+          <span data-en>Weekly letters<br>from your past self.</span>
+        </h3>
+        <span class="feat-subtitle">
+          <span data-zh>Weekly letters from your past self.</span>
+          <span data-en>每週，收到一封給自己的信</span>
+        </span>
+        <p class="feat-desc">
+          <span data-zh>每個週五，InnerNav 整理這週你說過的話，告訴你你沒注意到的模式，還有下週最值得做的一件小事。</span>
+          <span data-en>Every Friday, InnerNav distills your week — patterns you missed, wins you forgot, and one small action for next week.</span>
+        </p>
+      </div>
+      <div class="mockup-shell">
+        <div class="report-header">
+          <span data-zh>📋 本週成長週報</span>
+          <span data-en>📋 Weekly Growth Report</span>
+          <span class="report-week">Week 12</span>
+        </div>
+        <div class="report-item">
+          <div class="report-dot" style="background:var(--cyan-glow);"></div>
+          <div class="report-text">
+            <span data-zh>你這週三次主動開口說出感受——比上個月多了兩倍。</span>
+            <span data-en>You expressed your feelings unprompted 3 times this week — double last month's count.</span>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="report-dot" style="background:var(--purple-glow);"></div>
+          <div class="report-text">
+            <span data-zh>「不知道怎麼拒絕別人」這個困擾，這週第四次出現了。</span>
+            <span data-en>"Not knowing how to say no" appeared for the 4th time this week.</span>
+          </div>
+        </div>
+        <div class="report-item">
+          <div class="report-dot" style="background:var(--purple-bright);"></div>
+          <div class="report-text">
+            <span data-zh>下週小步驟：下次有人請你幫忙，先停頓三秒再回答。</span>
+            <span data-en>This week's small step: Next time someone asks a favour, pause 3 seconds before answering.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
+<!-- Stats Section -->
+<section class="stats-section reveal">
+  <div class="section-header">
+    <span class="section-badge">
+      <span data-zh>研究怎麼說</span>
+      <span data-en>What Research Says</span>
+    </span>
+    <h2 class="section-title">
+      <span data-zh>日記寫了是有用的，<br><span class="highlight">但你需要更多</span></span>
+      <span data-en>Journaling works.<br><span class="highlight">But you need more.</span></span>
+    </h2>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-number">42%</span>
+      <div class="stat-label">
+        <span data-zh>寫下目標的人<br>達成率提升</span>
+        <span data-en>Higher goal achievement<br>by writing them down</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">85%</span>
+      <div class="stat-label">
+        <span data-zh>使用日記的人認為<br>有助於達成目標</span>
+        <span data-en>Find journaling helps<br>achieve their goals</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">0</span>
+      <div class="stat-label">
+        <span data-zh>市面上同時整合<br>日記、AI、技能樹的工具</span>
+        <span data-en>Tools that combine<br>journal + AI + skill map</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta reveal" id="final-cta">
+  <h2 class="final-title">
+    <span data-zh>準備好<span class="gradient-text">看見</span><br>自己的成長了嗎？</span>
+    <span data-en>Ready to finally<br><span class="gradient-text">see yourself</span> grow?</span>
+  </h2>
+  <span class="final-subtitle">
+    <span data-zh>Ready to finally see yourself grow?</span>
+    <span data-en>準備好看見自己的成長了嗎？</span>
+  </span>
+
+  <div class="cta-card">
+    <div class="cta-inner">
+      <div class="cta-label">
+        <span data-zh>🎁 <span class="highlight">搶先體驗名額</span> · 限時免費</span>
+        <span data-en>🎁 <span class="highlight">Early Access</span> · Early Bird Discount</span>
+      </div>
+
+      <form class="email-form" id="finalForm" onsubmit="return false;">
+        <div class="email-input-group">
+          <input 
+            class="email-input" 
+            type="email" 
+            id="finalEmail"
+            placeholder="your@email.com"
+            required
+          />
+        </div>
+        <button class="submit-btn" onclick="submitEmail('finalEmail', 'finalForm', 'finalSuccess')">
+          <span data-zh>立即加入候補名單</span>
+          <span data-en>Join the Waitlist</span>
+        </button>
+      </form>
+
+      <div class="trust-indicators">
+        <span data-zh>完全免費 · 不寄垃圾信 · 隨時退出</span>
+        <span data-en>100% Free · No Spam · Unsubscribe Anytime</span>
+      </div>
+    </div>
+
+    <div class="success-message" id="finalSuccess">
+      <span data-zh>🎉 太棒了！你已成功加入候補名單。我們會在產品準備好時第一時間通知你！</span>
+      <span data-en>🎉 You're in! We'll notify you as soon as InnerNav is ready.</span>
+    </div>
+  </div>
+
+  <div class="survey-link" style="margin-top:36px;">
+    <span data-zh>也可以先<a href="growth-survey.html" target="_blank">填 3 分鐘問卷 →</a>，幫我們把產品做得更好</span>
+    <span data-en>Or <a href="growth-survey.html" target="_blank">take our 3-minute survey →</a> to help shape the product</span>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>© 2026 InnerNav · <span data-zh>讓成長看得見</span><span data-en>Navigate Your Inner Growth</span></div>
+  <div style="display:flex;gap:24px;">
+    <a href="growth-survey.html" target="_blank">
+      <span data-zh>填問卷</span>
+      <span data-en>Survey</span>
+    </a>
+    <span>·</span>
+    <a href="mailto:hello@innernav.co">
+      <span data-zh>聯絡我們</span>
+      <span data-en>Contact</span>
+    </a>
+  </div>
+</footer>
+
 <script>
-  const answers = { q1: [], q2: null, q3: null, q4: null, q5: null, q6: '' };
+  // ── Language toggle ──
+  function setLang(lang) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+    document.documentElement.lang = lang === 'zh' ? 'zh-TW' : 'en';
+  }
 
-  // 為所有選項添加事件監聽器
-  document.addEventListener('DOMContentLoaded', function() {
-    // Checkbox 選項 (Q1)
-    document.querySelectorAll('#q1 .option').forEach(option => {
-      option.addEventListener('click', function() {
-        this.classList.toggle('selected');
-        const value = this.getAttribute('data-value');
-        
-        if (this.classList.contains('selected')) {
-          if (!answers.q1.includes(value)) {
-            answers.q1.push(value);
-          }
-        } else {
-          answers.q1 = answers.q1.filter(v => v !== value);
+  // ── Email submission ──
+  function submitEmail(inputId, formId, successId) {
+    const input = document.getElementById(inputId);
+    const val = input.value.trim();
+
+    // Validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!val || !emailRegex.test(val)) {
+      input.style.borderColor = 'var(--cyan-glow)';
+      input.style.boxShadow = '0 0 0 4px rgba(0, 229, 255, 0.2)';
+      input.focus();
+      setTimeout(() => {
+        input.style.borderColor = '';
+        input.style.boxShadow = '';
+      }, 2000);
+      return false;
+    }
+
+    // Hide form, show success
+    document.getElementById(formId).style.display = 'none';
+    const successMsg = document.getElementById(successId);
+    successMsg.classList.add('show');
+
+    // TODO: Replace with backend (Formspree, Mailchimp, etc.)
+    console.log('InnerNav waitlist email:', val);
+
+    // Optional: Analytics
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'signup', {
+        'event_category': 'Waitlist',
+        'event_label': inputId
+      });
+    }
+
+    return false;
+  }
+
+  // Enter key support
+  ['heroEmail', 'finalEmail'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) {
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          const formId = id.replace('Email', 'Form');
+          const successId = id.replace('Email', 'Success');
+          submitEmail(id, formId, successId);
         }
-        updateProgress();
       });
-    });
-
-    // Radio 選項 (Q2, Q4, Q5)
-    ['q2', 'q4', 'q5'].forEach(qId => {
-      document.querySelectorAll(`#${qId} .option`).forEach(option => {
-        option.addEventListener('click', function() {
-          document.querySelectorAll(`#${qId} .option`).forEach(o => o.classList.remove('selected'));
-          this.classList.add('selected');
-          answers[qId] = this.getAttribute('data-value');
-          updateProgress();
-        });
-      });
-    });
-
-    // Scale 按鈕 (Q3)
-    document.querySelectorAll('#q3 .scale-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('#q3 .scale-btn').forEach(b => b.classList.remove('selected'));
-        this.classList.add('selected');
-        answers.q3 = parseInt(this.getAttribute('data-value'));
-        updateProgress();
-      });
-    });
+    }
   });
 
-  function updateProgress() {
-    answers.q6 = document.getElementById('q6').value;
-    let filled = 0;
-    if (answers.q1.length > 0) filled++;
-    if (answers.q2) filled++;
-    if (answers.q3) filled++;
-    if (answers.q4) filled++;
-    if (answers.q5) filled++;
-    if (answers.q6.trim()) filled++;
-    document.getElementById('progressFill').style.width = (filled / 6 * 100) + '%';
-  }
+  // ── Nav scroll effect ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+  });
 
-  function submitForm() {
-    const q6val = document.getElementById('q6').value.trim();
-    if (!q6val) {
-      document.getElementById('q6').focus();
-      document.getElementById('q6').style.borderColor = '#8b4513';
-      setTimeout(() => document.getElementById('q6').style.borderColor = '', 2000);
-      return;
-    }
-    
-    document.getElementById('progressFill').style.width = '100%';
-    document.getElementById('formContent').classList.add('hidden');
-    
-    setTimeout(() => {
-      document.getElementById('formContent').style.display = 'none';
-      document.getElementById('thankyou').classList.add('show');
-    }, 300);
-    
-    // Log answers to console (replace with your backend/Google Forms integration)
-    console.log('Survey answers:', answers);
-    
-    // 可以在這裡加上送到 Google Sheets 或其他後端的程式碼
-    // 例如: sendToGoogleSheets(answers);
-  }
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -80px 0px'
+  });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Smooth scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
 </script>
+
 </body>
 </html>
